@@ -26,9 +26,11 @@ datos/
 modelo/resultados/      tablas del modelo final (s13_*: selección de variables; s14_*: calibración y 2026;
                         s15_*: descriptivos y diagnóstico), de la base final (s55_*) y de la construcción
                         de los predictores
-figuras/                figura 1 (tasas por región y año) y figura 2 (2026 frente a lo esperado)
+                        s21_*: diagnósticos de valores extremos e influencia del modelo final
+figuras/                figura 1 (tasas por región y año), figura 2 (2026 frente a lo esperado) y
+                        s21_*: diagnósticos de valores extremos e influencia del modelo final
 semanal/resultados/     análisis exploratorio por períodos de 4 semanas (scripts 49 y 50)
-scripts/                scripts numerados (Python 01–10, R 11–55); scripts/README.md dice qué hace cada uno
+scripts/                scripts numerados (Python 01–10, R 11–59); scripts/README.md dice qué hace cada uno
 ```
 
 ## Cómo reproducir el modelo final
@@ -41,6 +43,7 @@ Desde la raíz del repositorio:
    - funciones del modelo: 12, 25, 36 y 39;
    - modelo final: 41 y 42 (selección de variables), 43 (REML), 44 (evaluación de 2026) y 46 (descriptivos, figura 1 y diagnóstico).
    Los demás son de etapas exploratorias y se conservan como registro.
+   Diagnóstico opcional, que no forma parte del ajuste: `Rscript scripts/59_extremos_influencia.R` (valores extremos e influencia del modelo final; escribe `modelo/resultados/s21_*` y `figuras/s21_*`).
 3. **Base final**: `Rscript scripts/55_base_final.R` arma `datos/procesados/base_region_anio.csv` y comprueba que reproduce los coeficientes del modelo final (diferencia máxima 2e-11).
 
 Para reajustar solo el modelo final basta `base_region_anio.csv`: `glmmTMB(casos_escalados ~ arrastre_z + aptitud_termica_pob_z + region + (1 | anio_f) + offset(log(poblacion)), family = nbinom2)` con las filas `conjunto == "ajuste"` (ML; para 2026 se usa `REML = TRUE`).

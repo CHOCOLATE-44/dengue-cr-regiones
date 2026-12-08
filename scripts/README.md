@@ -1,8 +1,8 @@
 # Scripts
 
-Se corren desde la raíz del repositorio. La numeración es la del registro de trabajo del proyecto y no se cambió: se conservan los scripts de etapas exploratorias. Faltan los números 09, 45, 47, 48 y 51–54, que no son de datos ni de modelo.
+Se corren desde la raíz del repositorio. La numeración es la del registro de trabajo del proyecto y no se cambió: se conservan los scripts de etapas exploratorias. Faltan los números 09, 45, 47, 48, 51–54 y 56–58, que no son de datos ni de modelo.
 
-**Flujo:** **modelo final** = produce un dato, una función o un resultado del modelo final; **dependencia** = el script en sí es de una etapa superada, pero el flujo del modelo final usa una de sus salidas o funciones; **exploratorio/superado** = etapa exploratoria; sus salidas no están en el repositorio (salvo `semanal/resultados/`) y el modelo final no las usa; **no se usa** = reemplazado y conservado como registro.
+**Flujo:** **modelo final** = produce un dato, una función o un resultado del modelo final; **dependencia** = el script en sí es de una etapa superada, pero el flujo del modelo final usa una de sus salidas o funciones; **exploratorio/superado** = etapa exploratoria; sus salidas no están en el repositorio (salvo `semanal/resultados/`) y el modelo final no las usa; **no se usa** = reemplazado y conservado como registro; **diagnóstico** = revisa el modelo final sin cambiarlo ni formar parte de su ajuste.
 
 | Script | Qué hace | Lee | Escribe | Flujo |
 |---|---|---|---|---|
@@ -55,6 +55,7 @@ Se corren desde la raíz del repositorio. La numeración es la del registro de t
 | `49_semanal_series.R` | Casos por período de 4 semanas y criterio de parada (sección 16, fase A) | boletines, Excel original | `semanal/resultados/s45_calidad.csv`, `s49_*` | exploratorio/superado |
 | `50_semanal_referencias.R` | Verifica Finch et al. 2025 | — | `semanal/resultados/s50_referencias_metadatos.csv`, `datos/fuentes/literatura/` (no está en el repositorio) | exploratorio/superado |
 | `55_base_final.R` | Base final de 108 filas y verificación de los coeficientes de S | `bloques_region_anio.csv`, `predictores_region_anio.csv`, `predictores_bio.csv`, `v2_inmunidad3.csv`, `s13_explicacion_coeficientes.csv` | `datos/procesados/base_region_anio.csv`, `s55_verificacion_base.csv` | **modelo final** (base) |
+| `59_extremos_influencia.R` | Valores extremos e influencia del modelo final S (Roback y Legler, *Beyond Multiple Linear Regression*): residuos de Pearson, devianza y DHARMa, apalancamiento, DFBETAS, distancia de Cook, DFFITS, reajustes sin cada observación, año y región, y 2026 sin las exclusiones influyentes | `datos/procesados/base_region_anio.csv`, `s13_explicacion_coeficientes.csv`, `s13_explicacion_ajuste.csv`, `s14_2026_evaluacion.csv`, `s15_modelo_S_theta.csv`, `s15_supuestos_S_dharma.csv` | `s21_*`, `figuras/s21_extremos.png`, `figuras/s21_influencia_coef.png`, `figuras/s21_influencia_estim.png` | diagnóstico (no está en `modelo_dengue.R`) |
 | `funciones_r0.R` | Funciones de la curva R0(T) | — | — | modelo final (lo usan 19 y 24) |
 | `comun.py` | Funciones comunes de los scripts de Python (selección de las tablas de dengue) | `datos/intermedios/blocks.json` | — | modelo final |
 

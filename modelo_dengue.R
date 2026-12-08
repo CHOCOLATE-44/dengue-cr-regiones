@@ -77,3 +77,5 @@ source("scripts/50_semanal_referencias.R",      echo = TRUE, max.deparse.length 
 
 cat("Fin:", format(Sys.time()), "\n")
 sink(type = "message"); sink(); close(log_con)
+
+# Diagnósticos opcionales: scripts/59_extremos_influencia.R
