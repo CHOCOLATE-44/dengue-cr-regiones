@@ -2,7 +2,7 @@
 # Dataset reanalysis-era5-land-monthly-means, monthly_averaged_reanalysis, 2m_temperature, 1991-01 a 2026-08,
 # área N 11.3, W -86, S 8, E -82.5. Un pedido por año. La clave se lee del llavero con ecmwfr::wf_get_key();
 # no se escribe en ningún archivo. Cita: Muñoz Sabater J (2019), ERA5-Land monthly averaged data from 1950
-# to present, C3S CDS (ver auditoria.md).
+# to present, C3S CDS, doi:10.24381/cds.68d2bb30.
 
 library(ecmwfr)
 library(terra)

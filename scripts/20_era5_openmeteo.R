@@ -2,7 +2,7 @@
 # PARTE B1: temperatura diaria ERA5-Land (media, máxima, mínima) vía Open-Meteo, 1991-01-01 a 2026-08-31,
 # en los centros de las celdas de 0,1° con población > 0. Caché local por celda; pausas y reintentos ante 429.
 # Datos: Open-Meteo (https://open-meteo.com/, CC BY 4.0) y ERA5-Land (Muñoz Sabater J. ERA5-Land hourly data
-# from 1950 to present. Copernicus C3S CDS. doi:10.24381/cds.e2161bac). Ver auditoria.md.
+# from 1950 to present. Copernicus C3S CDS. doi:10.24381/cds.e2161bac).
 #
 # Uso: Rscript scripts/20_era5_openmeteo.R            -> solo planifica (cuenta celdas y peso de la API)
 #      DESCARGAR_ERA5=1 Rscript scripts/20_era5_openmeteo.R -> descarga lo que falte hasta topar el límite

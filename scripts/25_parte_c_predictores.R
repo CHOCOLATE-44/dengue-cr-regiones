@@ -21,7 +21,7 @@ etiquetas <- c(arrastre = "arrastre", oni = "RONI año previo", reemergencia = "
 
 # C1: variación. DE entre regiones = DE de las medias regionales; DE dentro de región = DE de los desvíos
 # respecto de la media de cada región. Aviso si la varianza dentro de región es < 10 % de la total
-# (umbral elegido aquí y documentado en auditoria.md).
+# (umbral elegido aquí).
 c1 <- do.call(rbind, lapply(names(etiquetas), function(v) {
   x <- d[[v]]; dentro <- x - ave(x, d$region)
   data.frame(variable = v,

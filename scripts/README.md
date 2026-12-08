@@ -2,7 +2,7 @@
 
 Se corren desde la raíz del repositorio. La numeración es la del registro de trabajo del proyecto y no se cambió: se conservan los scripts de etapas exploratorias. Faltan los números 09, 45, 47, 48, 51–54 y 56–58, que no son de datos ni de modelo.
 
-**Flujo:** **modelo final** = produce un dato, una función o un resultado del modelo final; **dependencia** = el script en sí es de una etapa superada, pero el flujo del modelo final usa una de sus salidas o funciones; **exploratorio/superado** = etapa exploratoria; sus salidas no están en el repositorio (salvo `semanal/resultados/`) y el modelo final no las usa; **no se usa** = reemplazado y conservado como registro; **diagnóstico** = revisa el modelo final sin cambiarlo ni formar parte de su ajuste.
+**Flujo:** **modelo final** = produce un dato, una función o un resultado del modelo final; **dependencia** = el script en sí es de una etapa superada, pero el flujo del modelo final usa una de sus salidas o funciones; **exploratorio/superado** = etapa exploratoria; sus salidas no están en el repositorio (salvo `semanal/resultados/` y los archivos de consulta de 07 y 10) y el modelo final no las usa; **no se usa** = reemplazado y conservado como registro; **diagnóstico** = revisa el modelo final sin cambiarlo ni formar parte de su ajuste.
 
 | Script | Qué hace | Lee | Escribe | Flujo |
 |---|---|---|---|---|
@@ -10,8 +10,8 @@ Se corren desde la raíz del repositorio. La numeración es la del registro de t
 | `02_extraer_texto.py` | Extrae el texto de los PDF (`pdftotext`) | `datos/fuentes/pdfs/`, `manifest.json` | `datos/intermedios/txt/` | modelo final |
 | `03_detectar_tablas.py` | Detecta las tablas de dengue por región en el texto | `datos/intermedios/txt/`, `manifest.json` | `datos/intermedios/blocks.json` | modelo final |
 | `04_transcripcion_visual.py` | Transcripción visual de las tablas que el texto no resuelve | — | `datos/intermedios/visual.json` | modelo final |
-| `05_construir_base.py` | Base de lecturas de los boletines, con chequeos de corte, población y diferencias con la OPS | `blocks.json` (por `comun.py`), `visual.json`, `datos/intermedios/txt/`, `datos/fuentes/dengue_semanal_CR_2015-2026.xlsx` | `datos/intermedios/D.pkl`, `datos/procesados/boletines_regiones_2021-2026.csv` | modelo final |
-| `06_construir_bloques.py` | Casos escalados por región, año y bloque (SE 1–18 y 19–40) y población: **la respuesta** | `D.pkl`, Excel ASIS | `datos/procesados/bloques_region_anio.csv` | modelo final |
+| `05_construir_base.py` | Base de lecturas de los boletines, con chequeos de corte, población y diferencias con la OPS | `blocks.json` (por `comun.py`), `visual.json`, `datos/intermedios/txt/`, `datos/fuentes/dengue_semanal_CR_2015-2026.xlsx` | `datos/intermedios/D.pkl`, `datos/intermedios/revision_stats.json`, `datos/procesados/boletines_regiones_2021-2026.csv` | modelo final |
+| `06_construir_bloques.py` | Casos escalados por región, año y bloque (SE 1–18 y 19–40) y población: **la respuesta** | `D.pkl`, Excel ASIS | `datos/procesados/bloques_region_anio.csv`, `datos/intermedios/bloques_stats.json` | modelo final |
 | `06b_descargar_predictores.py` | Descarga el RONI (NOAA CPC), el Excel ASIS 2014 y el boletín N° 1 de 2020 | — | `datos/fuentes/extras/`, `datos/fuentes/asis/` | modelo final |
 | `06c_construir_predictores.py` | Arrastre (SE 41–cierre del año anterior), RONI previo e inmunidad | `D.pkl`, `bloques_region_anio.csv`, ASIS 2014, `RONI.ascii.txt` | `datos/procesados/predictores_region_anio.csv`, `datos/intermedios/panel_modelo.csv` | modelo final |
 | `07_generar_excel.py` | Excel original con hojas de boletines agregadas | `D.pkl`, CSV de `datos/procesados/` | `datos/procesados/dengue_CR_2015-2026_con_boletines.xlsx`, `log_boletines.csv` | exploratorio/superado (consulta) |
